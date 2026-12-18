@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0
+
+- 兼容 DSH 0.3.0-rc.4；`engines.dsh` 放宽为 `>=0.2.2-rc.1 <0.4.0-0`（DSH 以 `includePrerelease` 匹配，覆盖 0.2.x 与 0.3.x）。
+- 核对 0.2.3-alpha.2 → 0.3.0-rc.4 升级项：React 19、list/Factory/hoc 槽位 DOM 根节点、Session data/store 重构、Session 面板活动 API 均不影响本插件；使用的 Host/Client 接口保持存在。
+- 在 DSH 0.3.0-rc.4 上重新启用验证：客户端确认框注册、认证路由、合成会话端到端删除通过。
+- README 更新兼容性与 0.3.0-rc.4 验证说明。
+
 ## v1.2.0
 
 - 兼容 DSH 0.2.3-alpha.2（并覆盖 0.2.2-rc.1 起的 0.2.x），新增 `engines.dsh`。

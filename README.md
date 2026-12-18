@@ -67,12 +67,14 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-session-deleter
 
 ## 兼容性
 
-- 当前测试环境：DSH **0.2.3-alpha.2**（macOS 桌面版）。
-- `engines.dsh`：`>=0.2.2-rc.1 <0.3.0 || >=0.2.3-alpha.0 <0.3.0`，覆盖 0.2.2-rc.1 起至 0.2.x（含 0.2.3 预发布）。
-- 已按 0.2.2-rc.1 → 0.2.3-alpha.2 的升级项核对：
-  - 路由认证迁移（rc.2）：仍通过 Connection 的已认证 exact Fetch 路由注册，未直接注册 WebServer 路由；
-  - macOS 自定义浮层窗口区域（rc.1）：确认框已声明 `data-window-drag-exclude`；
-  - Session 头部槽位迁移、`sessionQuery.inspectSession` 移除等变更与本插件无关（本插件不依赖这些接口）。
+- 当前测试环境：DSH **0.3.0-rc.4**（macOS 桌面版）。
+- `engines.dsh`：`>=0.2.2-rc.1 <0.4.0-0`，覆盖 0.2.2-rc.1 起的 0.2.x 与 0.3.x（DSH 以 `includePrerelease` 匹配预发布版本）。
+- 已按 0.2.3-alpha.2 → 0.3.0-rc.4 的升级项核对：
+  - **React 19 客户端运行时**：插件只使用 `React.createElement` 与 `useRef/useEffect/useSyncExternalStore`，未使用任何已移除 API；
+  - **list / Component Factory / hoc 槽位新增 DOM 根节点**：插件样式全部作用于自身 `.dsd-*` 类名，不跨槽位使用直接子元素选择器；
+  - **Session data / Session store 重构**：`ctx.sessions.get/flush/list`、`session/disposed`、`sessionQuery.readTitle` 仍存在；
+  - **工作区与缓存**：`workspaceRegistry.archiveSession/unarchiveSession/unpinSession`、`archivedSessionIds`/`pinnedSessionIds`、`session_projcache` 的 `sessions` 表保持兼容；
+  - **Session 面板活动与 indicator 槽位变更**：本插件未使用。
 - 依赖 DSH 的 `contextMenus`、`sessionPersistence`、`workspaceRegistry`、`storageDomain`、`sessionQuery.readTitle` 与 `connection.fetch` 接口。
 
 ## 目录结构
